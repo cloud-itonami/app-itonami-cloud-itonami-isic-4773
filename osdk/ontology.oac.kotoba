@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4773
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.specialtyretailops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4773")
+  (:iri-base "https://itonami.cloud/ns/specialty-retail-ops#")
+
+  (class :specialty-retail-ops/SpecialtyMerchandise
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-retail-ops/DomainGovernedArtifact])
+    (:primary-key :specialty-retail-ops/entityId)
+    (:required [:specialty-retail-ops/entityId :specialty-retail-ops/skuCode :specialty-retail-ops/categoryCode :specialty-retail-ops/unitPrice :specialty-retail-ops/stockQuantity :specialty-retail-ops/isDiscontinued :specialty-retail-ops/lastRestockedAt])
+    (:invariant "A merchandise item cannot have stockQuantity below zero and cannot be marked isDiscontinued while active supply orders remain unfulfilled.")
+    (:meaning "governor"))
+
+  (class :specialty-retail-ops/SalesTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-retail-ops/DomainGovernedArtifact])
+    (:primary-key :specialty-retail-ops/entityId)
+    (:required [:specialty-retail-ops/entityId :specialty-retail-ops/transactionTotal :specialty-retail-ops/paymentMethod :specialty-retail-ops/transactionTimestamp :specialty-retail-ops/isReturn :specialty-retail-ops/staffId])
+    (:invariant "Every SalesTransaction must be linked to exactly one FloorStaffMember and must have a transactionTimestamp that is not null.")
+    (:meaning "audit"))
+
+  (class :specialty-retail-ops/FloorStaffMember
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-retail-ops/DomainGovernedArtifact])
+    (:primary-key :specialty-retail-ops/entityId)
+    (:required [:specialty-retail-ops/entityId :specialty-retail-ops/staffName :specialty-retail-ops/roleCode :specialty-retail-ops/shiftStart :specialty-retail-ops/shiftEnd :specialty-retail-ops/isActive])
+    (:invariant "A VendorSupplyOrder transitions from ordered to fulfilled only when isFulfilled is set true and expectedDeliveryAt has passed.")
+    (:meaning "state-machine"))
+
+  (class :specialty-retail-ops/VendorSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-retail-ops/DomainGovernedArtifact])
+    (:primary-key :specialty-retail-ops/entityId)
+    (:required [:specialty-retail-ops/entityId :specialty-retail-ops/vendorId :specialty-retail-ops/orderTotal :specialty-retail-ops/orderedAt :specialty-retail-ops/expectedDeliveryAt :specialty-retail-ops/isFulfilled])
+    (:invariant "A QualityConcernFlag with severityLevel critical must be resolved within 24 hours of flaggedAt or escalate to store supervisor.")
+    (:meaning "governor"))
+
+  (class :specialty-retail-ops/QualityConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-retail-ops/DomainGovernedArtifact])
+    (:primary-key :specialty-retail-ops/entityId)
+    (:required [:specialty-retail-ops/entityId :specialty-retail-ops/severityLevel :specialty-retail-ops/concernDescription :specialty-retail-ops/flaggedAt :specialty-retail-ops/isResolved :specialty-retail-ops/resolvedAt])
+    (:invariant "No two StoreShiftSchedule blocks for the same FloorStaffMember may have overlapping time intervals on the same scheduleDate.")
+    (:meaning "invariant"))
+
+  (class :specialty-retail-ops/StoreShiftSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-retail-ops/DomainGovernedArtifact])
+    (:primary-key :specialty-retail-ops/entityId)
+    (:required [:specialty-retail-ops/entityId :specialty-retail-ops/scheduleDate :specialty-retail-ops/blockStart :specialty-retail-ops/blockEnd :specialty-retail-ops/isConfirmed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A time-bounded schedule block assigning floor staff to specific operational windows within the store."))
+
+  (relation :specialty-retail-ops/merchandiseSoldInTransaction
+    (:from :specialty-retail-ops/SpecialtyMerchandise)
+    (:to :specialty-retail-ops/SalesTransaction)
+    (:foreign-key :specialty-retail-ops/entityId))
+
+  (relation :specialty-retail-ops/staffProcessedTransaction
+    (:from :specialty-retail-ops/FloorStaffMember)
+    (:to :specialty-retail-ops/SalesTransaction)
+    (:foreign-key :specialty-retail-ops/entityId))
+
+  (relation :specialty-retail-ops/vendorFulfillsSupplyOrder
+    (:from :specialty-retail-ops/VendorSupplyOrder)
+    (:to :specialty-retail-ops/SpecialtyMerchandise)
+    (:foreign-key :specialty-retail-ops/entityId))
+
+  (relation :specialty-retail-ops/concernFlaggedForMerchandise
+    (:from :specialty-retail-ops/QualityConcernFlag)
+    (:to :specialty-retail-ops/SpecialtyMerchandise)
+    (:foreign-key :specialty-retail-ops/entityId))
+
+  (relation :specialty-retail-ops/shiftAssignedToStaff
+    (:from :specialty-retail-ops/StoreShiftSchedule)
+    (:to :specialty-retail-ops/FloorStaffMember)
+    (:foreign-key :specialty-retail-ops/entityId))
+
+  (action :specialty-retail-ops/log-sales-transaction
+    (:target :specialty-retail-ops/SalesTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new point-of-sale transaction with payment details and staff attribution."))
+
+  (action :specialty-retail-ops/raise-quality-concern
+    (:target :specialty-retail-ops/QualityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new quality or compliance concern flag against a merchandise item or transaction."))
+
+  (action :specialty-retail-ops/place-vendor-supply-order
+    (:target :specialty-retail-ops/VendorSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new purchase order to a registered vendor for inventory replenishment."))
+
+  (action :specialty-retail-ops/assign-floor-staff-shift
+    (:target :specialty-retail-ops/StoreShiftSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a shift schedule block assigning a staff member to an operational window."))
+
+  (action :specialty-retail-ops/resolve-quality-concern
+    (:target :specialty-retail-ops/QualityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an existing quality concern flag as resolved with a resolution timestamp."))
+
+)
