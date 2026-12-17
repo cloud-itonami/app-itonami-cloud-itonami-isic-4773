@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalesTransaction } from './SalesTransaction.js';
-import type { StoreShiftSchedule } from './StoreShiftSchedule.js';
+import type { Isic4773ConceptNode } from './Isic4773ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FloorStaffMember {
+export namespace Isic4773CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'roleCode'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'staffName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedTransactions: SalesTransaction.ObjectSet;
-    readonly shiftBlocks: $SingleLinkAccessor<StoreShiftSchedule>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4773ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace FloorStaffMember {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace FloorStaffMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roleCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly staffName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace FloorStaffMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FloorStaffMember, FloorStaffMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4773CrosswalkEdge, Isic4773CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorStaffMember.Props = keyof FloorStaffMember.Props,
-  > = $Osdk.Instance<FloorStaffMember, OPTIONS, K>;
+    K extends keyof Isic4773CrosswalkEdge.Props = keyof Isic4773CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4773CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorStaffMember.Props = keyof FloorStaffMember.Props,
+    K extends keyof Isic4773CrosswalkEdge.Props = keyof Isic4773CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FloorStaffMember extends $ObjectTypeDefinition {
+export interface Isic4773CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FloorStaffMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4773CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FloorStaffMember.ObjectSet;
-    props: FloorStaffMember.Props;
-    linksType: FloorStaffMember.Links;
-    strictProps: FloorStaffMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FloorStaffMember';
-    description: 'An individual assigned to specialty store floor operations including sales, stocking, and customer assistance.';
-    displayName: 'Floor Staff Member';
+    objectSet: Isic4773CrosswalkEdge.ObjectSet;
+    props: Isic4773CrosswalkEdge.Props;
+    linksType: Isic4773CrosswalkEdge.Links;
+    strictProps: Isic4773CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4773CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4773 concepts to external registries.';
+    displayName: 'ISIC-4773 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface FloorStaffMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedTransactions: $ObjectMetadata.Link<SalesTransaction, true>;
-      shiftBlocks: $ObjectMetadata.Link<StoreShiftSchedule, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4773ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface FloorStaffMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface FloorStaffMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleCode'
+       *   display name: 'OntologyVerificationState'
        */
-      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'TargetConceptCode'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffName'
+       *   display name: 'TargetSchemeCode'
        */
-      staffName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface FloorStaffMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FloorStaffMember';
+    rid: 'ri.Isic4773CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FloorStaffMember = {
+export const Isic4773CrosswalkEdge = {
   type: 'object',
-  apiName: 'FloorStaffMember',
+  apiName: 'Isic4773CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FloorStaffMember',
+    rid: 'ri.Isic4773CrosswalkEdge',
   },
-} satisfies FloorStaffMember & { internalDoNotUseMetadata: { rid: string } } as FloorStaffMember;
+} satisfies Isic4773CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4773CrosswalkEdge;

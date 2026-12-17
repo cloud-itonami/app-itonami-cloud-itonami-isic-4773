@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-4773" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-477-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.specialtyretailops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic4773" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic4773" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Specialty Retail Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 4773 specialty retail store operations covering merchandise, transactions, staffing, vendor supply, and quality governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/specialty-retail-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-4773 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-4773: cloud-itonami-isic-4773" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic4773ToRepositoryAnchor",
+    "fromObject": "Isic4773SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic4773ToCanonicalParent",
+    "fromObject": "Isic4773SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-4773-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SpecialtyMerchandise": "entityId",
-  "SalesTransaction": "entityId",
-  "FloorStaffMember": "entityId",
-  "VendorSupplyOrder": "entityId",
-  "QualityConcernFlag": "entityId",
-  "StoreShiftSchedule": "entityId"
+  "Isic4773SchemeEntry": "schemeEntryId",
+  "Isic4773ConceptNode": "conceptNodeId",
+  "Isic4773CrosswalkEdge": "crosswalkEdgeId",
+  "Isic4773Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-sales-transaction": {
-    "objectType": "SalesTransaction",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic4773SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "raise-quality-concern": {
-    "objectType": "QualityConcernFlag",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic4773ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "place-vendor-supply-order": {
-    "objectType": "VendorSupplyOrder",
-    "primaryKey": "entityId"
-  },
-  "assign-floor-staff-shift": {
-    "objectType": "StoreShiftSchedule",
-    "primaryKey": "entityId"
-  },
-  "resolve-quality-concern": {
-    "objectType": "QualityConcernFlag",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic4773CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
